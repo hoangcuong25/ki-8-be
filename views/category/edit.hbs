@@ -1,0 +1,12 @@
+<h1>Edit Category</h1>
+
+<form action="/category/edit/{{category._id}}" method="POST">
+    <label for="name">Category Name:</label>
+    <input type="text" id="name" name="name" value="{{category.name}}" required>
+    <br><br>
+    <label for="description">Description:</label>
+    <textarea id="description" name="description" required>{{category.description}}</textarea>
+    <br><br>
+    <button type="submit">Save Changes</button>
+    <a href="/category">Cancel</a>
+</form>

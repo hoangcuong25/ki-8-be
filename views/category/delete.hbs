@@ -1,0 +1,8 @@
+<h1>Delete Category</h1>
+
+<p>Are you sure you want to delete the category "{{category.name}}"?</p>
+
+<form action="/category/delete/{{category._id}}" method="POST">
+    <button type="submit">Yes, Delete</button>
+    <a href="/category">Cancel</a>
+</form>

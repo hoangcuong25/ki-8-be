@@ -1,0 +1,55 @@
+<h3 class="center-align">Edit Product</h3>
+
+<form action="/product/edit/{{product._id}}" method="POST" enctype="multipart/form-data" class="col s12">
+    <div class="row">
+        <div class="input-field col s6">
+            <input type="text" name="name" id="name" value="{{product.name}}" required>
+            <label for="name" class="active">Product Name</label>
+        </div>
+
+        <div class="input-field col s6">
+            <input type="number" name="price" id="price" value="{{product.price}}" required>
+            <label for="price" class="active">Price</label>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="input-field col s6">
+            <select name="category" id="category" required>
+                {{#each categories}}
+                <option value="{{this._id}}" {{#if (eq this._id ../product.category)}}selected{{/if}}>
+                    {{this.name}}
+                </option>
+                {{/each}}
+            </select>
+            <label for="category">Category</label>
+        </div>
+
+        <div class="file-field input-field col s6">
+            <div class="btn orange">
+                <span>Change Image</span>
+                <input type="file" name="image" accept="image/*">
+            </div>
+            <div class="file-path-wrapper">
+                <input class="file-path validate" type="text" placeholder="Choose new image (optional)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Hiển thị ảnh hiện tại -->
+    {{#if product.image}}
+    <div class="row center-align">
+        <p>Current Image:</p>
+        <img src="/uploads/{{product.image}}" alt="Current Image" width="180" class="z-depth-2">
+    </div>
+    {{/if}}
+
+    <div class="row center-align" style="margin-top: 20px;">
+        <button type="submit" class="btn waves-effect waves-light blue">
+            <i class="material-icons left">save</i>Save Changes
+        </button>
+        <a href="/product" class="btn grey">
+            <i class="material-icons left">cancel</i>Cancel
+        </a>
+    </div>
+</form>

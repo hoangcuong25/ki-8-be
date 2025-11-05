@@ -1,0 +1,45 @@
+<h3 class="center-align">Add New Product</h3>
+
+<form action="/product/add" method="POST" enctype="multipart/form-data" class="col s12">
+    <div class="row">
+        <div class="input-field col s6">
+            <input type="text" name="name" id="name" required>
+            <label for="name">Product Name</label>
+        </div>
+
+        <div class="input-field col s6">
+            <input type="number" name="price" id="price" required>
+            <label for="price">Price</label>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="input-field col s6">
+            <select name="category" id="category" required>
+                {{#each categories}}
+                <option value="{{this._id}}">{{this.name}}</option>
+                {{/each}}
+            </select>
+            <label for="category">Category</label>
+        </div>
+
+        <div class="file-field input-field col s6">
+            <div class="btn green">
+                <span>Upload Image</span>
+                <input type="file" name="image" accept="image/*" required>
+            </div>
+            <div class="file-path-wrapper">
+                <input class="file-path validate" type="text" placeholder="Choose product image">
+            </div>
+        </div>
+    </div>
+
+    <div class="row center-align" style="margin-top: 20px;">
+        <button type="submit" class="btn waves-effect waves-light blue">
+            <i class="material-icons left">save</i>Save Product
+        </button>
+        <a href="/product" class="btn grey">
+            <i class="material-icons left">cancel</i>Cancel
+        </a>
+    </div>
+</form>

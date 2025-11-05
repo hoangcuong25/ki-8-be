@@ -1,0 +1,34 @@
+<h3 class="center-align">Category List</h3>
+
+<!-- Nút Add New Category -->
+<div class="right-align" style="margin-bottom: 20px;">
+    <a href="/category/add" class="btn waves-effect waves-light blue">
+        <i class="material-icons left">add</i> Add New Category
+    </a>
+</div>
+
+<!-- Table -->
+<table class="highlight centered responsive-table">
+    <thead class="blue lighten-2 white-text">
+        <tr>
+            <th>#</th>
+            <th>Category Name</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each categoryList}}
+        <tr>
+            <td>{{inc @index}}</td>
+            <td>{{this.name}}</td>
+            <td>{{this.description}}</td>
+            <td>
+                <a href="/category/edit/{{this._id}}" class="btn-small amber lighten-1">Edit</a>
+                <a href="/category/delete/{{this._id}}" class="btn-small red lighten-1"
+                    onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
